@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login / Signup</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="loginTab">Login</button>
+        <button class="tab-btn" id="signupTab">Sign Up</button>
+      </div>
+      
+      <!-- Login Form -->
+      <div id="loginForm" class="auth-form active">
+        <h2>Welcome Back!</h2>
+        <input type="text" id="loginUsername" placeholder="Username" autocomplete="off">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button class="auth-btn login-btn" id="loginBtn">Login</button>
+      </div>
+      
+      <!-- Signup Form -->
+      <div id="signupForm" class="auth-form">
+        <h2>Create Account</h2>
+        <input type="text" id="signupName" placeholder="Full Name" autocomplete="off">
+        <input type="email" id="signupEmail" placeholder="Email Address" autocomplete="off">
+        <input type="text" id="signupUsername" placeholder="Username" autocomplete="off">
+        <input type="text" id="signupCollege" placeholder="College Name" autocomplete="off">
+        <input type="password" id="signupPassword" placeholder="Password">
+        <button class="auth-btn signup-btn" id="signupBtn">Sign Up</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

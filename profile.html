@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile | EcoLearn</title>
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<a href="dashboard.html" class="back-btn">
+  <i class="fas fa-arrow-left"></i> Back
+</a>
+
+<div class="profile-container">
+
+  <!-- Profile Header with College Info -->
+  <div class="profile-header">
+    <div class="avatar-wrapper">
+      <div class="avatar">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <div class="avatar-badge">
+        <i class="fas fa-check-circle"></i>
+      </div>
+    </div>
+    <h2 id="username">Username</h2>
+    <div class="college-info" id="collegeInfo">
+      <i class="fas fa-university"></i>
+      <span id="collegeName">College Name</span>
+    </div>
+    <div class="rank-level" id="rank">Rank #0 • Level 1</div>
+    <div class="progress-ring">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#667eea" />
+            <stop offset="50%" stop-color="#764ba2" />
+            <stop offset="100%" stop-color="#ff6b6b" />
+          </linearGradient>
+        </defs>
+        <circle class="progress-ring-bg" cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+        <circle class="progress-ring-fill" cx="60" cy="60" r="54" fill="none" stroke="url(#gradient)" stroke-width="8" stroke-linecap="round" id="progressRing"/>
+      </svg>
+      <div class="progress-text" id="progressPercent">0%</div>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-star"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value" id="score">0</span>
+        <span class="stat-label">Total Score</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-fire"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value" id="streak">0</span>
+        <span class="stat-label">Day Streak</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-leaf"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value" id="carbon">0</span>
+        <span class="stat-label">Carbon Saved</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-award"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value" id="certs">0</span>
+        <span class="stat-label">Certificates</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Badges Section -->
+  <div class="section badges-section">
+    <div class="section-header">
+      <h3><i class="fas fa-medal"></i> Earned Badges</h3>
+      <span class="section-count" id="badgeCount">0</span>
+    </div>
+    <div id="badges" class="badge-grid"></div>
+  </div>
+
+  <!-- Certificates Section -->
+  <div class="section certificates-section">
+    <div class="section-header">
+      <h3><i class="fas fa-certificate"></i> Certificates</h3>
+      <span class="section-count" id="certCount">0</span>
+    </div>
+    <div class="certificates-timeline" id="certList"></div>
+  </div>
+
+  <!-- Account Actions -->
+  <div class="account-actions">
+    <button class="edit-profile-btn" onclick="editProfile()">
+      <i class="fas fa-edit"></i> Edit Profile
+    </button>
+    <button class="logout-btn" onclick="logout()">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading" id="loading">
+  <div class="loading-spinner"></div>
+  <p>Loading profile...</p>
+</div>
+
+<!-- Edit Profile Modal (Hidden by default) -->
+<div class="modal" id="editModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Edit Profile</h3>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Display Name</label>
+        <input type="text" id="editName" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-university"></i> College Name</label>
+        <input type="text" id="editCollege" placeholder="Enter your college">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="editEmail" placeholder="Enter your email">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+      <button class="modal-btn save" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/profile.js"></script>
+</body>
+</html>

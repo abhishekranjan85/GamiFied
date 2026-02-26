@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz</title>
+  <link rel="stylesheet" href="css/quiz-play.css">
+</head>
+<body>
+  <!-- Timer as Clock -->
+  <div class="timer-container">
+    <div class="clock-wrapper" id="clockWrapper">
+      <div class="clock-icon">⏰</div>
+      <div class="timer-display">
+        <span id="timer">5</span><span class="timer-unit">sec</span>
+      </div>
+      <div class="sound-wave">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Counter -->
+  <div class="question-counter" id="questionCounter">
+    Question <span id="currentQuestion">1</span>/<span id="totalQuestions">20</span>
+  </div>
+
+  <!-- Score Display -->
+  <div class="score-display" id="scoreDisplay">
+    Score: <span id="currentScore">0</span>
+  </div>
+
+  <h2 id="question"></h2>
+  <div id="options"></div>
+
+  <div id="result" style="display:none">
+    <h2>Quiz Completed! 🎉</h2>
+    <div class="results-details">
+      <div class="result-item total">
+        <div class="result-icon">📊</div>
+        <div class="result-label">Total Questions</div>
+        <div class="result-value" id="totalQuestions"></div>
+      </div>
+      
+      <div class="result-item correct">
+        <div class="result-icon">✅</div>
+        <div class="result-label">Correct</div>
+        <div class="result-value" id="correctCount">0</div>
+      </div>
+      
+      <div class="result-item wrong">
+        <div class="result-icon">❌</div>
+        <div class="result-label">Wrong</div>
+        <div class="result-value" id="wrongCount">0</div>
+      </div>
+      
+      <div class="result-item unattempted">
+        <div class="result-icon">⏰</div>
+        <div class="result-label">Not Attempted</div>
+        <div class="result-value" id="unattemptedCount">0</div>
+      </div>
+      
+      <div class="result-item score">
+        <div class="result-icon">🏆</div>
+        <div class="result-label">Final Score</div>
+        <div class="result-value" id="finalScore">0</div>
+      </div>
+      
+      <div class="score-bar-container">
+        <div class="score-bar-label">
+          <span>Performance</span>
+          <span id="scorePercentage">0%</span>
+        </div>
+        <div class="score-bar">
+          <div class="score-fill" id="scoreBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+    
+    <button onclick="goDashboard()">Go to Dashboard</button>
+  </div>
+
+  <script src="js/quiz-play.js"></script>
+</body>
+</html>
